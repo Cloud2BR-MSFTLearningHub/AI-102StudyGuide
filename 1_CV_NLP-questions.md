@@ -5,8 +5,10 @@
 > **Note**
 >
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
-> They are intended to help you prepare for the [AI-102 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification).
+> They are retained for historical learning and cannot prepare you for an active AI-102 exam.
 > For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification#certification-prepare-for-the-exam).
+
+> **Service lifecycle:** LUIS retired March 31, 2026, and QnA Maker retired October 31, 2025. [Custom Vision is planned to retire September 25, 2028](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/overview). The references to these products below are historical; see [LUIS migration guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/luis/what-is-luis) and [QnA Maker guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/qnamaker/overview/overview).
 
 > - Implement computer vision solutions <br/> 
 > - Implement natural language processing solutions
@@ -14,9 +16,9 @@
 <details markdown="1">
 <summary><b>List of References </b> (Click to expand)</summary>
 
-- [Microsoft Certified: Azure AI Engineer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/) - Overview of the AI-102 certification, including skills measured and exam details.
-- [Study Guide for Exam AI-102: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900) - Detailed study guide with topics covered in the exam and links to additional resources.
-- [Course AI-102T00-A: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/training/courses/ai-900t00) - Training course that covers designing and implementing AI solutions using Azure AI services.
+- [Microsoft Certified: Azure AI Engineer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/) - Historical overview of the AI-102 certification, including skills measured and exam details.
+- [Study Guide for Exam AI-102: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102) - Historical study guide with topics covered in the exam and links to additional resources.
+- [Current AI-103 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) - Current objectives differ from AI-102.
 
 </details>
 
@@ -117,13 +119,7 @@
 >
 > **Form Recognizer Supported Formats:**
 
-| Format | Max Size | Use Case |
-|--------|----------|----------|
-| **PDF** | 50 MB | Multi-page documents |
-| **JPG/JPEG** | 50 MB | Image documents |
-| **PNG** | 50 MB | Image documents |
-| **BMP** | 50 MB | Image documents |
-| **TIFF** | 50 MB | Multi-page images |
+Document Intelligence limits and supported formats vary by model, API version, and tier. Consult the current [service limits](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/service-limits).
 
 > **Tip**
 >
@@ -138,67 +134,11 @@
 
 ## Q1: Making a Direct API Request Using Smart Cropping Feature
 
-> You have a Computer Vision resource named contoso1 that is hosted in the West US Azure region. You need to use contoso1 to make a direct API request of a product photo by using the smart cropping feature. How should you complete the API URL? 
-
-```bash
-curl -X "Ocp-Apim-Subscription-Key: xxx" \
-     -F "image=@sample.png" -H "Content-Type: application/json" \
-     https://_________________/vision/v3.1/_________________?width=100&height=100&smartCropping=true"
-```
-
-**Value1 Options:**
-
-- [ ] api.projectoxford.ai ❌: `This is incorrect because api.projectoxford.ai is an outdated endpoint.`
-- [ ] contoso1.cognitiveservices.azure.com ✅: `This is correct because it specifies the custom subdomain for the Computer Vision resource named contoso1.`
-- [ ] westus.api.cognitive.microsoft.com ❌: `This is incorrect because it does not specify the custom subdomain for the Computer Vision resource.`
-
-**Value2 Options:**
-
-- [ ] areaOfInterest ❌: `This is incorrect because areaOfInterest is used to get the raw bounding box coordinates, not for generating a smart-cropped thumbnail.`
-- [ ] detect ❌: `This is incorrect because detect is used for detecting objects, not for generating a smart-cropped thumbnail.`
-- [ ] generateThumbnail ✅: `This is correct because generateThumbnail is the correct API call for generating a smart-cropped thumbnail.`
-
+The former curl example mixed incompatible request options and should not be used. Consult the current [Image Analysis documentation](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis) for supported APIs and request formats.
 
 ## Q2: Ensuring Completion of OCR Operation Using Computer Vision Client Library
 
-> You are developing a method that uses the Computer Vision client library. The method will perform optical character recognition (OCR) on images.
-
-```csharp
-public static async Task ReadFileUrl(ComputerVisionClient client, string urlFile)
-{
-    int numberOfCharsInOperationId = 36;
-
-    var textHeaders = await client.ReadAsync(urlFile, language: "en");
-    string operationLocation = textHeaders.OperationLocation;
-    Thread.Sleep(2000);
-    string operationId = operationLocation.Substring(operationLocation.Length - numberOfCharsInOperationId);
-
-    ReadOperationResult results;
-    do
-    {
-        results = await client.GetReadResultAsync(Guid.Parse(operationId));
-        Console.WriteLine("Server status: {0}", results.Status);
-     }
-     while ((results.Status == OperationStatusCodes.Running || results.Status == OperationStatusCodes.NotStarted));
-
-     var textUrlFileResults = results.AnalyzeResult.ReadResults;
-     foreach (ReadResult page in textUrlFileResults)
-     {
-         foreach (Line line in page.Lines)
-         {
-             Console.WriteLine(line.Text);
-         }
-      }
-}
-```
-
-> During testing, you discover that the call to the GetReadResultAsync method occurs before the read operation is complete. You need to prevent the GetReadResultAsync method from proceeding until the read operation is complete. Modify the code so that it waits until each read result appears as part of the solution.
-
-- [ ] Remove Guid.Parse(operationId) parameter. ❌: `This is incorrect because removing the Guid.Parse(operationId) parameter does not address the issue of waiting for the read operation to complete.`
-- [ ] Add code to display the results.Status value. ✅: `This is correct because displaying the results status value helps monitor the progress of the read operation, but it does not alone ensure waiting for completion.`
-- [ ] Add code to check for null values. ❌: `This is incorrect because checking for null values does not address the issue of waiting for the read operation to complete.`
-- [ ] Add a call to GetReadResultAsync within a loop that contains a delay. ✅: `This is correct because adding a call to GetReadResultAsync within a loop that contains a delay ensures that the method waits for the read operation to complete before proceeding.`
-
+Polling should include an asynchronous delay and handle failure and cancellation before accessing results. Displaying status alone does not wait for completion. Consult the relevant SDK documentation for the API version used.
 
 ## Q3: Managing Access in Language Understanding (LUIS)
 
@@ -276,25 +216,7 @@ To detect the language of the text feedback: ___________________________
 
 ## Q8: Training a Custom Form Recognizer Model
 
-> You build a custom Form Recognizer model. You receive sample files to use for training the model as shown in the following table.
-
-| Name  | Type | Size  |
-|-------|------|-------|
-| File1 | PDF  | 30 MB |
-| File2 | MP4  | 150 MB|
-| File3 | JPG  | 40 MB |
-| File4 | PDF  | 170 MB|
-| File5 | GIF  | 15 MB |
-| File6 | JPG  | 30 MB |
-
-> Which three files can you use to train the model?
-
-- [ ]  File1 ✅: `This is correct because it is a PDF file within the size limit for training, which is 50 MB for PDF files.`
-- [ ] File2 ❌: `This is incorrect because MP4 files are not supported for training a Form Recognizer model`
-- [ ]  File3 ✅: `This is correct because it is a JPG file within the size limit for training, which is 50 MB for image files.`
-- [ ] File4 ❌: `This is incorrect because it is a PDF file that exceeds the size limit for training, which is 50 MB for PDF files.`
-- [ ] File5 ❌: `This is incorrect because GIF files are not supported for training a Form Recognizer model`
-- [ ]  File6 ✅: `This is correct because it is a JPG file within the size limit for training, which is 50 MB for image files.`
+The previous question assumed a universal 50-MB training limit. Supported formats and size limits vary by API version, tier, and model, so the three selected answers are not universally valid. See [Document Intelligence service limits](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/service-limits).
 
 ## Q9: Regenerating an API Key
 
@@ -358,42 +280,8 @@ __________________________ \
 
 ## Q12: Updating a Computer Vision Resource
 
-> Your company has an existing Azure Computer Vision resource that needs to be updated to include a new feature for analyzing handwritten text. The solution must:
-> - Apply partial updates to the existing resource. <br/> 
-> - Ensure the resource remains in the same region.  <br/> 
-> - Use the appropriate HTTP method for partial updates.  <br/> 
-> How should you complete the HTTP request to update the resource? 
+The example did not establish that a `properties.features` PATCH enables handwritten-text analysis and should not be used. Consult the actual service API and supported [Image Analysis capabilities](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis).
 
-```http
-__________ https://management.azure.com/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx/resourceGroups/RG3/providers/Microsoft.AIServices/accounts/CV1?api-version=2017-04-18
-
-{
-  "properties": {
-    "features": [
-      "__________"
-    ]
-  }
-}
-```
-
-- [ ] POST ❌: `This is incorrect because POST is typically used to create a new resource without specifying the resource identifier.`
-- [ ] PUT ❌: `This is incorrect because PUT is used to create or update a resource at a specified URI, ensuring idempotency.`
-- [ ] AIServices ❌: `This is incorrect because it specifies the general Azure AI Services resource, rather than the specific Computer Vision service.`
-- [ ] TextAnalytics ❌: `This is incorrect because it specifies a different service within Azure AI Services, not related to computer vision.`
-- [ ]  PATCH ✅: `This is correct because PATCH is used to apply partial updates to an existing resource.`
-- [ ]  ComputerVision ✅: `This is correct because it specifies the specific Azure AI Services resource for computer vision tasks.`
-
-```http
-PATCH https://management.azure.com/subscriptions/xxxxxxxx-xxxx-xxxx-xxxx/resourceGroups/RG3/providers/Microsoft.AIServices/accounts/CV1?api-version=2017-04-18
-
-{
-  "properties": {
-    "features": [
-      "ComputerVision"
-    ]
-  }
-}
-```
 ## Q13: Language Understanding Model
 
 > You've got 4659 chatbots, each with its own Language Understanding model.
@@ -469,47 +357,7 @@ var result = await client.Features.AddPhraseListAsync(
 
 ## Q17: Analyzing Image Using Computer Vision Client Library
 
-> You are developing an application that will use the Computer Vision client library. The application has the following code:
-
-```csharp
-public async Task AnalyzeImage(ComputerVisionClient client, string localImage)
-{
-    List<VisualFeatureTypes?> features = new List<VisualFeatureTypes?>
-    {
-        VisualFeatureTypes.Description,
-        VisualFeatureTypes.Tags,
-        VisualFeatureTypes.Categories
-    };
-
-    try
-    {
-        ImageAnalysis results = await client.AnalyzeImageInStreamAsync(localImage, features);
-
-        Console.WriteLine(results.Description.Captions[0].Text);
-        
-        foreach (var tag in results.Description.Captions)
-        {
-            Console.WriteLine($"\t{tag.Name} ({tag.Confidence:P})");
-        }
-
-        foreach (var tag in results.Tags)
-        {
-            Console.WriteLine($"\t{tag.Name} ({tag.Confidence:P})");
-        }
-    }
-    catch (Exception ex)
-    {
-         Console.WriteLine(ex.Message);
-     }
-}
-```
-
-For each of the following statements, select if the statement is true.
-
-- [ ] The code will perform face recognition. ❌ `This is incorrect because the code does not include the VisualFeatureTypes.Faces feature, which is required for face recognition.`
-- [ ] The code will list tags for objects found in images. ✅ `This is correct because the code includes the VisualFeatureTypes.Tags feature, which lists tags for objects found in images.`
-- [ ] The code will read a file from the local file system. ❌ `This is incorrect because the code uses AnalyzeImageInStreamAsync, which analyzes an image stream, not a file from the local file system.`
-
+The historical code passes a string to a stream method and accesses properties inconsistently, so it is not a working sample. Face detection is not face identification. Consult the supported [Image Analysis SDK documentation](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis) for current examples.
 
 ## Q18: Implementing Real-Time Sentiment Analysis in a Customer Feedback System
 
@@ -529,25 +377,4 @@ For each of the following statements, select if the statement is true.
 
 ## Q19: Recognizing Employees' Faces Using the Face Recognition API
 
-> You are developing an application to recognize employees' faces by using the Face Recognition API. Images of the faces will be accessible from a URI endpoint. The application has the following code.
-
-```python
-def add_face(subscription_key, person_group_id, person_id, image_uri):
-    headers = {
-        'Content-Type': 'application/json',
-        'Ocp-Apim-Subscription-Key': subscription_key,
-    }
-    body = {
-        "url": image_uri
-    }
-    conn = http.client.HTTPSConnection('westus.api.cognitive.microsoft.com')
-    conn.request("POST", f"/face/v1.0/persongroups/{person_group_id}/persons/{person_id}/persistedFaces", "{body}", headers)
-    response = conn.getresponse()
-    return response.status
-```
-
-For each of the following statements, select if the statement is true. 
-
-- [ ] The code will add a face image to a person object in a person group. ✅ `This is correct because the code sends a POST request to add a face image to a person object in a person group.`
-- [ ] The code will work for up to 10,000 people. ❌ `This is incorrect because the Face API supports up to 1,000,000 people per person group.`
-- [ ] `add_face` can be called multiple times to add multiple face images to a person. ✅ `This is correct because the `add_face` function can be called multiple times to add multiple face images to a person.`
+The former example sent a literal string instead of serialized JSON and its person-group limit claim was not reliable. Face identification is a sensitive, limited-access capability; verify eligibility, supported APIs, consent and legal requirements. See [Face overview](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity).

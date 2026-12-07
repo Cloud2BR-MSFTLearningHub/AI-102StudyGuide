@@ -5,7 +5,7 @@
 > **Note**
 >
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
-> They are intended to help you prepare for the [AI-102 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification).
+> They are retained for historical learning and cannot prepare you for an active AI-102 exam.
 > For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification#certification-prepare-for-the-exam).
 
 > - Plan and manage an Azure AI solution <br/>
@@ -16,9 +16,9 @@
 <details markdown="1">
 <summary><b>List of References </b> (Click to expand)</summary>
 
-- [Microsoft Certified: Azure AI Engineer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/) - Overview of the AI-102 certification, including skills measured and exam details.
-- [Study Guide for Exam AI-102: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900) - Detailed study guide with topics covered in the exam and links to additional resources.
-- [Course AI-102T00-A: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/training/courses/ai-900t00) - Training course that covers designing and implementing AI solutions using Azure AI services.
+- [Microsoft Certified: Azure AI Engineer Associate](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/) - Historical overview of the AI-102 certification, including skills measured and exam details.
+- [Study Guide for Exam AI-102: Designing and Implementing an Azure AI Solution](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102) - Historical study guide with topics covered in the exam and links to additional resources.
+- [Current AI-103 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103) - Current objectives differ from AI-102.
 
 </details>
 
@@ -88,12 +88,7 @@
 >
 > **Azure OpenAI Resource Planning:**
 
-| Consideration | Standard Tier | Provisioned Tier |
-|---------------|---------------|------------------|
-| **Capacity Units** | Pay-per-use | Reserved capacity |
-| **Request Limits** | 60 RPM per unit | Guaranteed throughput |
-| **Cost Model** | Variable | Fixed monthly |
-| **Use Case** | Development, testing | Production, high-volume |
+Quota and rate limits depend on model, deployment type, and allocation; no universal requests-per-minute-per-unit value applies. Compare current [quota and limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits) and pricing for your deployment.
 
 > **Tip**
 >
@@ -136,12 +131,7 @@
 >
 > **Azure AI Services Throttling Management:**
 
-| Service Tier | Requests/Second | Mitigation Strategy |
-|--------------|----------------|-------------------|
-| **Free (F0)** | Limited | Use for development only |
-| **Standard (S0)** | Higher limits | Scale up for production |
-| **Premium** | Highest limits | Add replicas, optimize queries |
-| **Custom** | Negotiated | Enterprise agreements |
+Limits vary by service, model, and tier. Measure throttling, use retries with backoff, and consult the relevant service's quota and scaling guidance.
 
 > **Tip**
 >
@@ -169,13 +159,7 @@
 >
 > **Cost Optimization Strategies:**
 
-| Strategy | Implementation | Savings Potential |
-|----------|----------------|-------------------|
-| **Right-sizing** | Match tier to workload | 20-40% |
-| **Reserved Instances** | Long-term commitments | 20-50% |
-| **Auto-scaling** | Dynamic resource allocation | 15-30% |
-| **Container Deployment** | On-premises hosting | Variable |
-| **Multi-service Resources** | Consolidated billing | 10-20% |
+Estimate workload-specific costs with the [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/); savings are not guaranteed.
 
 > **Tip**
 >
@@ -236,23 +220,13 @@
 >
 > **Disaster Recovery Planning:**
 
-| Component | Strategy | Recovery Time |
-|-----------|----------|---------------|
-| **AI Models** | Cross-region deployment | < 5 minutes |
-| **Training Data** | Geo-redundant storage | < 30 minutes |
-| **Configuration** | ARM templates | < 15 minutes |
-| **Custom Code** | CI/CD pipelines | < 10 minutes |
+Define and test recovery objectives for the actual workload. Cross-region capacity, data replication, configuration recovery, and application failover have different constraints.
 
 > **Tip**
 >
 > **Capacity Planning Guidelines:**
 
-| Service | Metric | Planning Factor |
-|---------|--------|----------------|
-| **Computer Vision** | Images/hour | Peak usage × 1.5 |
-| **Text Analytics** | Documents/minute | Average × burst factor |
-| **Speech Services** | Concurrent connections | Expected users × 0.3 |
-| **Custom Vision** | Predictions/second | Historical data + growth |
+Size capacity using measured requests, tokens, latency, peak traffic, quotas, and workload-specific load tests rather than fixed multipliers.
 
 > **Tip**
 >
@@ -375,6 +349,8 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q5: Choosing the Right Azure Service for Predictive Maintenance
 
+> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
+
 > You plan to perform predictive maintenance. You collect IoT sensor data from 1000 industrial machines for a year. Each machine has 50 different sensors that generate data at one-minute intervals. In total, you have 50,000 time series datasets. You need to identify unusual values in each time series to help predict machinery failures. Which Azure service should you use?
 
 - [ ] Azure Machine Learning ❌: `This is incorrect because while Azure Machine Learning can be used for predictive maintenance, it requires more setup and customization compared to a specialized service like Anomaly Detector.`
@@ -403,17 +379,7 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q8: Deploying Anomaly Detector API Containers
 
-> You plan to use containerized versions of the Anomaly Detector API on cloud devices for testing and in on-premises datacenters. You need to ensure that containerized deployments meet the following requirements:
-> - Prevent billing and API information from being stored in the command-line histories of the devices that run the container. <br/>
-> - Control access to the container images by using Azure role-based access control (Azure RBAC). <br/>
-> Which four actions should you perform in sequence? 
-
-- [ ] Create a custom Dockerfile. 1️⃣ `This is correct because creating a custom Dockerfile is the first step in defining the container environment.`
-- [ ] Pull the Anomaly Detector container image. 2️⃣ `This is correct because pulling the Anomaly Detector container image is necessary to get the base image for your custom Dockerfile.`
-- [ ] Build the image. 3️⃣ `This is correct because building the image compiles the Dockerfile and creates the container image.`
-- [ ] Push the image to an Azure container registry. 4️⃣ `This is correct because pushing the image to an Azure container registry allows you to control access using Azure RBAC.`
-- [ ] Distribute a docker run script. ❌ `This is incorrect because distributing a docker run script is not necessary for controlling access or preventing billing and API information from being stored in command-line histories.`
-- [ ] Push the image to Docker Hub. ❌ `This is incorrect because pushing the image to Docker Hub does not meet the requirement of controlling access using Azure RBAC.`
+The historical Anomaly Detector container question is retired: [Anomaly Detector retired October 1, 2026](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview). A Dockerfile or image registry alone does not keep credentials out of command history; never bake secrets into an image. Use supported secret-management mechanisms and a currently supported solution.
 
 ## Q9: Ensuring Direct Connectivity for Azure AI Search
 
@@ -468,6 +434,8 @@ To provide real-time translation of spoken language:___________________________
 - [ ] No ✅. The correct answer is **No**. Configuring a network security group (NSG) for `vnet1` does not prevent traffic from routing over the public internet. To ensure direct connectivity without using the public internet, you should deploy `service1` with a private endpoint and configure Azure Private Link.
 
 ## Q15: Deploying a Language Understanding Application to a Container
+
+> **Retired service:** [LUIS retired March 31, 2026](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/luis/what-is-luis). Use the current migration guidance.
 
 > You plan to use a Language Understanding application named `app19467` that is deployed to a container `container27362`. The application was developed using a Language Understanding authoring resource named `lu17392n`. The application has the following versions:
 
@@ -541,53 +509,11 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q20: Converting Speech to Text for Streaming MP3 Data
 
-> You need to develop a method to convert speech to text for streaming MP3 data. How should you complete the code?
-
-```csharp
-var audioFormat = ___________________________ (audioStream.ContainsFormat.MP3);
-
-var audioConfig = AudioConfig.FromSubscription(pushStream, audioFormat);
-
-using (var recognizer = ___________________________ (speechConfig, audioConfig))
-{
-    var result = await recognizer.RecognizeOnceAsync();
-    var text = result.Text;
-}
-```
-
-**Options for the first blank:**
-
-- [ ] AudioConfig.SetProperty ❌: `This is incorrect because SetProperty is used to set properties on the audio configuration, not to get the audio format.`
-- [ ] AudioConfig.GetCompressedFormat ✅: `This is correct because GetCompressedFormat is used to get the audio format for compressed audio streams like MP3.`
-- [ ] AudioConfig.GetWaveFormatPCM ❌: `This is incorrect because GetWaveFormatPCM is used for uncompressed PCM audio, not for MP3.`
-- [ ] PullAudioInputStream ❌: `This is incorrect because PullAudioInputStream is used to pull audio data from a stream, not to get the audio format.`
-
-**Options for the second blank:**
-
-- [ ] KeywordRecognizer ❌: `This is incorrect because KeywordRecognizer is used for recognizing specific keywords, not for general speech-to-text conversion.`
-- [ ] SpeakerRecognizer ❌: `This is incorrect because SpeakerRecognizer is used for speaker identification and verification, not for general speech-to-text conversion.`
-- [ ] SpeechRecognizer ✅: `This is correct because SpeechRecognizer is used for converting speech to text.`
-- [ ] SpeechSynthesizer ❌: `This is incorrect because SpeechSynthesizer is used for converting text to speech, not for speech-to-text conversion.`
+The historical code and answer used invalid SDK calls. For current examples of compressed audio input and stream configuration, see [Speech SDK compressed audio input](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-use-codec-compressed-audio-input-streams). Validate the SDK version, decoding dependencies, and recognition mode.
 
 ## Q21: Developing an Automated Call Handling System
 
-> You need to develop an automated call handling system that can respond to callers in their own language. The system will support only French and English. Which Azure AI Services service should you use to meet each requirement? 
-
-1. Detect the incoming language: ___________________________
-
-- [ ] Speaker Recognition ❌: `This is incorrect because Speaker Recognition is used for identifying and verifying speakers, not for detecting the language of the incoming call.`
-- [ ] Speech to Text ❌: `This is incorrect because Speech to Text converts spoken language into text but does not detect the language.`
-- [ ] Text Analytics ✅: `This is correct because the Text Analytics service provides language detection capabilities to identify the language of the input text.`
-- [ ] Text to Speech ❌: `This is incorrect because Text to Speech converts text into spoken language but does not detect the language.`
-- [ ] Translator ✅: `This is correct because the Translator service can detect the language of the incoming call.`
-
-2. Respond in the callers' own language: ___________________________
-
-- [ ] Speaker Recognition ❌: `This is incorrect because Speaker Recognition is used for identifying and verifying speakers, not for responding in the caller's language.`
-- [ ] Speech to Text ❌: `This is incorrect because Speech to Text converts spoken language into text but does not generate spoken responses.`
-- [ ] Text Analytics ❌: `This is incorrect because Text Analytics is used for analyzing text data, not for generating spoken responses.`
-- [ ] Text to Speech ✅: `This is correct because Text to Speech converts text into spoken language, allowing the system to respond in the caller's language.`
-- [ ] Translator ❌: `This is incorrect because while Translator can translate text, it does not generate spoken responses.`
+For language identification from incoming **audio**, use Speech language identification with candidate languages and speech-to-text; Translator and Language text detection require text input. Generate a spoken response with text-to-speech. See [Speech language identification](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-identification).
 
 ## Q22: Extracting Data from Receipts Using Form Recognizer
 
@@ -642,37 +568,15 @@ using (var recognizer = ___________________________ (speechConfig, audioConfig))
 
 ## Q25: Securing an Azure AI Search Resource
 
-> You have an Azure AI Search resource named Search1 that is used by multiple apps. You need to secure Search1. The solution must meet the following requirements: <br/>
-> - Prevent access to Search1 from the internet. <br/>
-> - Limit the access of each app to specific queries. <br/>
-> What should you do? 
-
-**To prevent access from the internet:** ___________________________
-
-- [ ] Configure an IP firewall. ❌: `This is incorrect because while configuring an IP firewall can restrict access to specific IP addresses, it does not fully prevent access from the internet.`
-- [ ] Create a private endpoint. ✅: `This is correct because creating a private endpoint ensures that the Azure AI Search resource is only accessible within a virtual network, preventing access from the public internet.`
-- [ ] Use Azure roles. ❌: `This is incorrect because Azure roles are used for managing permissions and access control, not for preventing access from the internet.`
-
-**To limit access to queries:** ___________________________
-
-- [ ] Create a private endpoint. ❌: `This is incorrect because creating a private endpoint is used to prevent access from the internet, not for limiting access to specific queries.`
-- [ ] Use Azure roles. ✅: `This is correct because using Azure roles allows you to manage permissions and limit access to specific queries based on the roles assigned to each app.`
-- [ ] Use key authentication. ❌: `This is incorrect because key authentication is used for authenticating requests, not for limiting access to specific queries.`
+For private access, configure the private endpoint **and disable public network access**, with appropriate private DNS and connectivity. Azure RBAC grants operation and resource permissions; it does not by itself restrict individual query strings or document results. Evaluate [document-level access control](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) and application authorization for the actual requirement. See [private endpoint guidance](https://learn.microsoft.com/en-us/azure/search/service-create-private-endpoint).
 
 ## Q26: Building a Monitoring Solution for PPE Compliance
 
-> You have a factory that produces food products. You need to build a monitoring solution for staff compliance with personal protective equipment (PPE) requirements. The solution must meet the following requirements:  <br/>
-> - Identify staff who have removed masks or safety glasses.  <br/>
-> - Perform a compliance check every 15 minutes.  <br/>
-> - Minimize development effort.  <br/>
-> - Minimize costs. <br/>
-> Which service should you use?
-
-- [ ] Face ❌: `This is incorrect because while the Face service can detect and analyze facial features, including the presence of objects like masks and safety glasses, it is primarily used for facial recognition and verification. It may not be the most efficient solution for frequent compliance checks in a video stream.`
-- [ ] Computer Vision ❌: `This is incorrect because while Computer Vision can analyze images, it may not be the most efficient solution for frequent compliance checks in a video stream.`
-- [ ] Azure Video Analyzer for Media (formerly Video Indexer) ✅: `This is correct because Azure Video Analyzer for Media is designed to analyze video content and can be used to identify specific scenarios, such as whether individuals in a video are wearing masks or safety glasses. It supports a range of video analytics capabilities, including object detection, which can be leveraged to monitor PPE compliance. Using Azure Video Analyzer for Media can minimize development effort by providing built-in models for analyzing video content and can be set up to perform compliance checks at specified intervals, such as every 15 minutes.`
+The previous answer did not establish that Video Indexer has a built-in model meeting every PPE and scheduling requirement. Evaluate current model capabilities, safety and privacy requirements, accuracy, cost, and human oversight before selecting a solution.
 
 ## Q27: Building an App for Anomaly Detection and Incident Alerts
+
+> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
 
 > You have an Azure IoT hub that receives sensor data from machinery. You need to build an app that will perform the following actions: <br/>
 > - Perform anomaly detection across multiple correlated sensors. <br/>
@@ -688,14 +592,11 @@ using (var recognizer = ___________________________ (speechConfig, audioConfig))
 
 ## Q28: Hosting an Azure AI Services Model with Limited Connectivity
 
-> You have an app named App1 that uses an Azure AI Services model to identify anomalies in a time series data stream. You need to run App1 in a location that has limited connectivity. The solution must minimize costs. What should you use to host the model?
-
-- [ ] a Kubernetes cluster hosted in an Azure Stack Hub integrated system ❌: `This is incorrect because while it allows running Kubernetes clusters on-premises, it may not be the most cost-effective solution compared to using the Docker Engine.`
-- [ ] Azure Kubernetes Service (AKS) ❌: `This is incorrect because AKS is a managed Kubernetes service that requires a stable internet connection for management and scaling.`
-- [ ] Azure Container Instances ❌: `This is incorrect because Azure Container Instances are designed for running containers in the cloud and require internet connectivity.`
-- [ ] the Docker Engine ✅: `This is correct because the Docker Engine can run containers on-premises without requiring internet connectivity, making it a cost-effective solution for hosting the model in a location with limited connectivity.`
+Anomaly Detector retired October 1, 2026. A container host alone does not establish offline availability or cost. Assess the supported replacement, connectivity and billing requirements for the specific product. See the [retirement notice](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
 
 ## Q29: Detecting Anomalies in Real-Time Sensor Data
+
+> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
 
 > You are building a solution that will detect anomalies in sensor data from the previous 24 hours. You need to ensure that the solution detects anomalies in real-time as the data is being generated. Which type of detection should you use?
 
@@ -705,25 +606,11 @@ using (var recognizer = ___________________________ (speechConfig, audioConfig))
 
 ## Q30: Ensuring Confidential Documents Remain On-Premises with Azure AI Services
 
-> You are building an app that will scan confidential documents and use the Language service to analyze the contents. You provision an Azure AI Services resource. You need to ensure that the app can make requests to the Language service endpoint. The solution must ensure that confidential documents remain on-premises. Which three actions should you perform in sequence?
-
-- [ ] Run the container and specify an App ID and Client Secret. ❌: `This is incorrect because specifying an App ID and Client Secret is not the first step in ensuring that confidential documents remain on-premises.`
-- [ ] Provision an on-premises Kubernetes cluster that is located under your desk. ❌: `This is incorrect because provisioning a Kubernetes cluster under your desk is not a practical or scalable solution for ensuring that confidential documents remain on-premises.`
-- [ ] Provision an on-premises Kubernetes cluster that has internet connectivity. 1️⃣: `This is correct because provisioning an on-premises Kubernetes cluster with internet connectivity is the first step to host the containerized Language service while ensuring that confidential documents remain on-premises.`
-- [ ] Pull an image from Microsoft Container Registry (MCR). 2️⃣: `This is correct because pulling an image from Microsoft Container Registry (MCR) is necessary to get the container image for the Language service.`
-- [ ] Run the container and specify an App ID and then inject URI of AI Services. 3️⃣: `This is correct because running the container and specifying an App ID and injecting the URI of AI Services is necessary to configure the container to communicate with the Language service endpoint.`
-- [ ] Pull an image from Docker Hub. ❌: `This is incorrect because pulling an image from Docker Hub is not the recommended source for the Language service container image.`
-- [ ] Provision a Kubernetes Service (AKS) resource. ❌: `This is incorrect because provisioning a Kubernetes Service (AKS) resource does not ensure that confidential documents remain on-premises.`
+A historical Language container example does not by itself prove a data-residency guarantee. Evaluate the current container's supported deployment, connectivity and billing requirements, data handling, logging, and security against the organization's policies. See [sentiment analysis containers](https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/how-to/use-containers).
 
 ## Q31: Authenticating to the Speech Service Using Azure AD
 
-> You are building an app that will use the Speech service. You need to ensure that the app can authenticate to the service by using a Microsoft Azure Active Directory (Azure AD), part of Microsoft Entra, token. Which two actions should you perform? 
-
-- [ ] Enable a virtual network service endpoint. ❌: `This is incorrect because enabling a virtual network service endpoint is not required for Azure AD authentication.`
-- [ ] Configure a custom subdomain. 1️⃣ `This is correct because configuring a custom subdomain is necessary for setting up Azure AD authentication with the Speech service.`
-- [ ] Request an X.509 certificate. ❌: `This is incorrect because requesting an X.509 certificate is not required for Azure AD authentication.`
-- [ ] Create a private endpoint. 2️⃣ `This is correct because creating a private endpoint ensures secure communication between the app and the Speech service, preventing traffic from traversing the public internet.`
-- [ ] Assign Azure roles to the application. ❌: `This is incorrect because while assigning Azure roles is important for managing permissions, it is not specifically required for Azure AD authentication with the Speech service.`
+For Microsoft Entra authentication, configure a Speech resource with a custom subdomain and give the calling identity an appropriate Speech data-plane role. A private endpoint is not required merely to authenticate. See [Speech role-based access and authentication](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/role-based-access-control).
 
 ## Q32: Implementing Real-Time Translation in a Multilingual Chat Application
 
@@ -742,6 +629,8 @@ To detect the language of the input text: ___________________________
 - [ ] Speech to Text ❌: `This is incorrect because Speech to Text converts spoken language into text but does not detect the language of text.`
 
 ## Q33: Hosting an Anomaly Detector Instance on a Docker Host
+
+> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
 
 > You have an Azure subscription that contains an Anomaly Detector resource. You deploy a Docker host server named Server1 to the on-premises network. You need to host an instance of the Anomaly Detector service on Server1. Which parameter should you include in the docker run command?
 
@@ -775,32 +664,7 @@ ApiKey={API_KEY}
 
 ## Q34: Configuring Capacity for an Azure OpenAI Resource
 
-> You plan to deploy an Azure OpenAI resource by using an Azure Resource Manager (ARM) template. The resource must be capable of handling 600 requests per minute. How should you complete the template?
-
-```json
-{
-    "type": "Microsoft.AIServices/accounts/deployments",
-    "apiVersion": "2023-05-01",
-    "name": "[parameters('arm-aaoai-sample-resource/arm-je-std-deployment')]",
-    "dependsOn": [
-        "[resourceId('Microsoft.AIServices/accounts', 'arm-aaoai-sample-resource')]"
-    ],
-    "sku": {
-        "name": "Standard",
-        "capacity": "_________________"
-    },
-    "properties": {
-        "model": {
-            "format": "OpenAI",
-            "name": "GPT-4"
-        }
-    }
-}
-```
-
-- [ ] 1 Capacity Unit ❌: `This is incorrect because 1 capacity unit is not sufficient to handle 600 requests per minute.`
-- [ ] 10 Capacity Units ✅: `This is correct because 10 capacity units are required to handle 600 requests per minute, as each capacity unit supports 60 requests per minute.`
-- [ ] 100 Capacity Units ❌: `This is incorrect because 100 capacity units exceed the requirement and would incur unnecessary costs.`
+The previous answer assumed a universal 60 requests per minute per capacity unit. Quota ratios depend on the model and deployment; 600 RPM cannot be converted to a universal capacity value without those details. Consult [current quotas and limits](https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits).
 
 ## Q35: Detecting Negative Comments Using Sentiment Analysis API
 
@@ -814,21 +678,7 @@ ApiKey={API_KEY}
 
 ## Q36: Providing Access to Azure OpenAI Resource and Connecting to Deployments
 
-> You have an Azure OpenAI resource named AI1 that hosts three deployments of the GPT 3.5 model. Each deployment is optimized for a unique workload. You plan to deploy three apps. Each app will access AI1 by using the REST API and will use the deployment that was optimized for the app’s intended workload. You need to provide each app with access to AI1 and the appropriate deployment. The solution must ensure that only the apps can access AI1. What should you use to provide access to AI1, and what should each app use to connect to its appropriate deployment? 
-
-**Provide access to AI1 by using:** ___________________________
-
-- [ ] An API key ✅: `This is correct because an API key provides secure access to the Azure OpenAI resource and ensures that only authorized apps can access AI1.`
-- [ ] A bearer token ❌: `This is incorrect because a bearer token is typically used for OAuth 2.0 authentication, not for accessing Azure OpenAI resources.`
-- [ ] A shared access signature (SAS) token ❌: `This is incorrect because SAS tokens are used for granting limited access to Azure Storage resources, not for Azure OpenAI resources.`
-
-**Connect to the deployment by using:** ___________________________
-
-- [ ] An API key ❌: `This is incorrect because an API key is used for authentication, not for specifying the deployment.`
-- [ ] A deployment endpoint ✅: `This is correct because each app should use the specific deployment endpoint to connect to the deployment optimized for its workload.`
-- [ ] A deployment name ❌: `This is incorrect because the deployment name alone does not provide the necessary connection details.`
-- [ ] A deployment type ❌: `This is incorrect because the deployment type does not specify the connection details for the deployment.`
-
+Azure OpenAI supports Microsoft Entra bearer tokens as well as keys. Prefer a managed identity when appropriate; grant the identity the minimum required role and use the resource endpoint and deployment name as required by the API. A shared key alone does not ensure only specified applications can access a resource. See [Entra authentication](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/managed-identity).
 
 ## Q37: Configuring App1 to Connect to Azure OpenAI Model AI1
 
@@ -850,6 +700,8 @@ ApiKey={API_KEY}
 
 ## Q39: Implementing Predictive Maintenance with Azure Services
 
+> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
+
 > You plan to perform predictive maintenance. You collect IoT sensor data from 100 industrial machines for a year. Each machine has 500 different sensors that generate data at one-minute intervals. In total, you have 50,000 time series datasets. You need to identify unusual values in each time series to help predict machinery failures. Which Azure service should you use?
 
 - [ ] Azure AI Computer Vision ❌: `This is incorrect because Computer Vision is used for analyzing visual content in images and videos, not for detecting anomalies in time series data.`
@@ -859,12 +711,7 @@ ApiKey={API_KEY}
 
 ## Q40: Indexing a Large Video File Using Azure Video Indexer
 
-> You have a Microsoft OneDrive folder that contains a 20-GB video file named File1.avi. You need to index File1.avi by using the Azure Video Indexer website. What should you do?
-
-- [ ] Upload File1.avi to the www.youtube.com webpage, and then copy the URL of the video to the Azure AI Video Indexer website. ❌: `This is incorrect because URLs from streaming services like YouTube are not supported by Azure Video Indexer for indexing.`
-- [ ] Download File1.avi to a local computer, and then upload the file to the Azure AI Video Indexer website. ❌: `This is incorrect because downloading and re-uploading a large file is not efficient and may not be necessary.`
-- [ ] From OneDrive, create a download link, and then copy the link to the Azure AI Video Indexer website. ❌: `This is incorrect because a download link does not provide the necessary access for Azure Video Indexer to index the file.`
-- [ ] From OneDrive, create a sharing link for File1.avi, and then copy the link to the Azure AI Video Indexer website. ✅: `This is correct because creating a sharing link from OneDrive provides a publicly accessible URL that Azure Video Indexer can use to index the video file.`
+A sharing page is not necessarily a direct media URL, and a 20-GB file must meet the current account and upload limits. Verify accessibility and the [Video Indexer upload guidance](https://learn.microsoft.com/en-us/azure/azure-video-indexer/upload-index-media) before selecting an upload method; do not make sensitive content public.
 
 ## Q41: Securing Access to Azure AI Service Resource
 
@@ -881,12 +728,7 @@ ApiKey={API_KEY}
 
 ## Q42: Monitoring a Video Stream and Detecting Questions
 
-> You are building an internet-based training solution. The solution requires that a user's camera and microphone remain enabled. You need to monitor a video stream of the user and detect when the user asks an instructor a question. The solution must minimize development effort. What should you include in the solution?
-
-- [ ] language detection in Azure AI Language Service ❌: `This is incorrect because language detection identifies the language of the text but does not detect when a user asks a question.`
-- [ ] the Face service in Azure AI Vision ❌: `This is incorrect because the Face service is used for facial recognition and analysis, not for detecting spoken questions.`
-- [ ] object detection in Azure AI Custom Vision ❌: `This is incorrect because object detection identifies objects in images or videos, not for detecting spoken questions.`
-- [ ] speech-to-text in the Azure AI Speech service ✅: `This is correct because speech-to-text can convert spoken questions into text, allowing the system to detect when a user asks a question.`
+Speech-to-text produces a transcript; detecting a question requires additional processing and evaluation. Audio or video monitoring also requires appropriate notice, privacy review, and access controls.
 
 ## Q43: Identifying the Created Azure AI Services Account in Azure DevOps Pipeline
 
