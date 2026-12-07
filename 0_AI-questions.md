@@ -360,12 +360,7 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q6: Configuring Private Endpoint for Azure AI Search
 
-> You create a web app named `app1` that runs on an Azure virtual machine named `vm1`. `vm1` is on an Azure virtual network named `vnet1`. You plan to create a new Azure AI Search service named `service1`. You need to ensure that `app1` can connect directly to `service1` without routing traffic over the public internet. Which solution should you implement?
-
-- [ ] Deploy `service1` with a private endpoint in `vnet1` and configure Azure Private Link. ✅: `This is correct because deploying `service1` with a private endpoint in the same virtual network and configuring Azure Private Link ensures that traffic between `app1` and `service1` does not traverse the public internet.`
-- [ ] Deploy `service1` with a public endpoint and configure a VPN connection between `vnet1` and the public endpoint. ❌: `This is incorrect because using a public endpoint and VPN connection does not prevent traffic from traversing the public internet.`
-- [ ] Deploy `service1` with a public endpoint and configure a service endpoint in `vnet1`. ❌: `This is incorrect because service endpoints do not provide the same level of security as private endpoints and still allow traffic to traverse the public internet.`
-- [ ] Deploy `service1` with a private endpoint in a different virtual network and configure Azure Private Link. ❌: `This is incorrect because deploying `service1` in a different virtual network would require additional configuration and does not ensure direct connectivity without traversing the public internet.`
+A private endpoint with correct private DNS and network connectivity provides a private path to the service. Disable public network access separately if public access must be prevented. Service endpoints, where supported, route traffic over the Azure backbone but are distinct from private endpoints; the previous claim that they necessarily traverse the public internet was incorrect. See [private endpoint guidance](https://learn.microsoft.com/en-us/azure/search/service-create-private-endpoint) and [service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview).
 
 ## Q7: Ensuring Fairness in a Sales System
 
@@ -473,30 +468,11 @@ The historical Anomaly Detector container question is retired: [Anomaly Detector
 
 ## Q17: Ensuring Responsible AI Principles in Sentiment Analysis for Bonuses
 
-> You are building an AI solution that will use Sentiment Analysis results from surveys to calculate bonuses for customer service staff. You need to ensure that the solution meets the Microsoft responsible AI principles. What should you do?
-
-- [ ] Include the Sentiment Analysis results when surveys return a low confidence score. ❌: `This is incorrect because including results with low confidence scores can lead to unreliable and unfair decisions, which does not align with responsible AI principles.`
-- [ ] Use all the surveys, including surveys by customers who requested that their account be deleted and their data be removed. ❌: `This is incorrect because using data from customers who requested deletion violates privacy and security principles.`
-- [ ] Publish the raw survey data to a central location and provide the staff with access to the location. ❌: `This is incorrect because publishing raw data can compromise privacy and security, and may not ensure fairness or accountability.`
-- [ ] Add a human review and approval step before making decisions that affect the staff's financial situation. ✅: `This is correct because adding a human review and approval step ensures accountability and fairness, preventing automated decisions from negatively impacting staff without oversight.`
+For decisions affecting employees, consider whether sentiment analysis is appropriate at all; use representative evaluation, privacy protections, clear accountability, and meaningful human review. Human review alone does not guarantee fairness or prevent harmful outcomes.
 
 ## Q18: Directing Messages to Language Support Teams
 
-> You are building an app that will process incoming email and direct messages to either French or English language support teams. Which Azure AI Services API should you use? <br/>
-> Answer: {Value1}{Value2} 
-
-**Value1 Options:**
-
-- [ ] api.AI.microsoft.com ❌: `This is incorrect because it is not the correct format for the endpoint.`
-- [ ] eastus.api.AI.microsoft.com ✅: `This is correct because it follows the correct format for the endpoint, specifying the region (eastus).`
-- [ ] portal.azure.com ❌: `This is incorrect because this is the URL for the Azure portal, not an API endpoint for language detection.`
-
-**Value2 Options:**
-
-- [ ] /text/analytics/v3.1/entities/recognition/general ❌: `This is incorrect because this endpoint is used for recognizing entities in text, not for detecting the language.`
-- [ ] /text/analytics/v3.1/languages ✅: `This is correct because this endpoint is used for detecting the language of the input text.`
-- [ ] /translator/text/v3.0/translate?to=en ❌: `This is incorrect because this endpoint is used for translating text to English, not for detecting the language.`
-- [ ] /translator/text/v3.0/translate?to=fr ❌: `This is incorrect because this endpoint is used for translating text to French, not for detecting the language.`
+To route text by language, use a supported Language service [language detection API](https://learn.microsoft.com/en-us/azure/ai-services/language-service/language-detection/overview) with the actual resource endpoint, API version, and authentication. The previously listed `api.AI.microsoft.com` hostname was not a valid general endpoint.
 
 ## Q19: Configuring IP Firewall Rules for Azure AI Search
 
@@ -614,19 +590,7 @@ For Microsoft Entra authentication, configure a Speech resource with a custom su
 
 ## Q32: Implementing Real-Time Translation in a Multilingual Chat Application
 
-> You are developing a multilingual chat application that needs to translate messages between multiple languages in real-time. The application must support translation for text messages and provide language detection capabilities. Which Azure AI Service should you use for each requirement?
-
-To translate text messages between multiple languages: ___________________________
-
-- [ ] Text Analytics ❌: `This is incorrect because Text Analytics is used for analyzing text data, not for translating text.`
-- [ ] Translator Text ✅: `This is correct because the Translator Text service is specifically designed for translating text between multiple languages.`
-- [ ] Speech to Text ❌: `This is incorrect because Speech to Text converts spoken language into text but does not translate text.`
-
-To detect the language of the input text: ___________________________
-
-- [ ] Text Analytics ✅: `This is correct because the Text Analytics service provides language detection capabilities to identify the language of the input text.`
-- [ ] Translator Text ❌: `This is incorrect because while Translator Text includes language detection capabilities, the primary service for language detection is Text Analytics.`
-- [ ] Speech to Text ❌: `This is incorrect because Speech to Text converts spoken language into text but does not detect the language of text.`
+Translator can translate text and [detect the language of text](https://learn.microsoft.com/en-us/azure/ai-services/translator/text-translation/reference/v3/detect); Language service also offers text language detection. Select the service based on the workload and supported languages.
 
 ## Q33: Hosting an Anomaly Detector Instance on a Docker Host
 
@@ -682,12 +646,7 @@ Azure OpenAI supports Microsoft Entra bearer tokens as well as keys. Prefer a ma
 
 ## Q37: Configuring App1 to Connect to Azure OpenAI Model AI1
 
-> You have an Azure OpenAI model named AI1. You are building a web app named App1 by using the Azure OpenAI SDK. You need to configure App1 to connect to AI1. What information must you provide?
-
-- [ ] the endpoint, key, and model name ❌: `This is incorrect because the model name alone is not sufficient to connect to the specific deployment.`
-- [ ] the deployment name, key, and model name ❌: `This is incorrect because the model name alone is not sufficient to connect to the specific deployment.`
-- [ ] the endpoint, key, and model type ❌: `This is incorrect because the model type alone is not sufficient to connect to the specific deployment.`
-- [ ] the deployment name, endpoint, and key ✅: `This is correct because you need the deployment name to specify which deployment to use, the endpoint to connect to the Azure OpenAI resource, and the key for authentication.`
+Use the resource endpoint and deployment name with a supported authentication method. A key is one option, but Microsoft Entra authentication is also supported; see [Entra authentication](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/managed-identity).
 
 ## Q38: Monitoring Temperature Data and Generating Alerts
 
