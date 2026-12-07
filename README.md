@@ -1,8 +1,10 @@
 # Study Guide: Azure AI Engineer Associate (AI-102)
 
+> **Retired exam:** Microsoft retired AI-102 on June 30, 2026. This repository is historical study material, not preparation for an active exam. See Microsoft's [AI-102 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102) and the current [AI-103 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103). The AI-103 objectives differ; this repository is not an AI-103 guide.
+
 > **Note**
 >
-> The questions and answers provided in this study guide are for practice purposes only and are not official practice questions. They are intended to help you prepare for the [AI-102 Microsoft certification exam](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification). For additional preparation materials and the most up-to-date information, please refer to the [official Microsoft documentation](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/?practice-assessment-type=certification#certification-prepare-for-the-exam).
+> These questions and answers are unofficial historical practice material. Product capabilities and recommendations may have changed; check the linked Microsoft documentation before applying them.
 
 ## Content
 
