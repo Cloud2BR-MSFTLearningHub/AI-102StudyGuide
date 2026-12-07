@@ -1,5 +1,7 @@
 # Planning and Managing Azure AI Solutions: Sample Questions and Answers 
 
+> **Historical study material:** Microsoft retired AI-102 on June 30, 2026. Questions and answers on this page may also describe retired services or outdated product behavior. See the [official AI-102 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-102) and [current AI-103 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103); their objectives differ.
+
 > **Note**
 >
 > The questions and answers provided in this study guide are for practice purposes only and are not official practice questions.
