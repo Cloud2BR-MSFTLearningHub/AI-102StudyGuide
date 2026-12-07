@@ -220,63 +220,15 @@ The previous question assumed a universal 50-MB training limit. Supported format
 
 ## Q9: Regenerating an API Key
 
-> You successfully run the following HTTP request.
-
-```http
-POST https://management.azure.com/subscriptions/18e51a87-3a69-47a8-aedc-a5474517f08a/resourceGroups/RGI/providers/Microsoft.AIServices/accounts/conosci1/regenerateKey?api-version=2017-04-18
-
-Body {"keyName": "Key2"}
-```
-
-> What is the result of the request?
-
-- [ ] `A new query key was generated.` ❌: `This is incorrect because the request regenerates a subscription key, not a query key.`
-- [ ] `A key for Azure AI Services was generated in Azure Key Vault.` ❌: `This is incorrect because the request regenerates a key for the AI Services account, not in Azure Key Vault.`
-- [ ] `The primary subscription key and the secondary subscription key were rotated.` ❌: `This is incorrect because the request regenerates only one key, not both.`
-- [ ]  `The secondary subscription key was reset.` ✅: `This is correct because the request regenerates the secondary subscription key specified by "Key2".`
+Regenerating `key2` rotates the specified secondary account key, not both keys. The previous request used an incorrect provider path. See the [current Accounts - Regenerate Key REST reference](https://learn.microsoft.com/en-us/rest/api/aiservices/accountmanagement/accounts/regenerate-key). Update dependent clients before rotating the other key.
 
 ## Q10: Creating a Text Analytics Resource
 
-> You have the following C# method for creating Azure AI Services resources programmatically.
-
-```csharp
-static void create_resource(AIServicesManagementClient client, string resource_name, string kind, string account_tier, string location) 
-{
-    AIServicesAccount parameters = new AIServicesAccount(null, null, kind, location, resource_name,
-        new AIServicesAccountProperties(), new Sku(account_tier));
-    client.AIServicesAccounts.create(resource_group_name, account_tier,
-        parameters);
-}
-```
-
-> You need to call the method to create a Text Analytics resource in the West US Azure region. The resource will be used for sentiment analysis. Which choice should you make?
-
-- [ ]  `create_resource(client, "test", "TextAnalytics", "S0", "westus")` ✅: `This is correct because it specifies the Text Analytics resource kind, which is used for sentiment analysis.`
-- [ ] `create_resource(client, "test", "ComputerVision", "F0", "westus")` ❌: `This is incorrect because it specifies the Computer Vision resource kind, not the Text Analytics resource kind.`
-- [ ] `create_resource(client, "test", "CustomVision.Training", "S0", "westus")` ❌: `This is incorrect because it specifies the Custom Vision Training resource kind, not the Text Analytics resource kind.`
-- [ ] `create_resource(client, "test", "CustomVision.Prediction", "S0", "westus")` ❌: `This is incorrect because it specifies the Custom Vision Prediction resource kind, not the Text Analytics resource kind.`
+The historical sample used invalid management SDK names and should not be treated as working code. Create a supported Language resource using the current [Language service quickstart](https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/quickstart) and validate the selected region and tier.
 
 ## Q11: Deploying Text Analytics API Container
 
-> You plan to deploy a containerized version of an Azure AI Services service that will be used for text analysis. You configure `https://contoso.AIservices.azure.com` as the endpoint URL for the service, and you pull the latest version of the Text Analytics API container image. You need to run the container on an Azure virtual machine by using Docker. You configure the command to `/text/answer`.
-
-```bash
-docker run --rm -it -p 5000:5000 --memory 8g --cpus 1 \
-__________________________ \
--e Eula=accept \
--e Billing=________________ \
--e ApiKey=xxxxxxxxxxxxxxxxxxxxxx
-```
-
-**Options for the Container Image:**
-
-- [ ] mcr.microsoft.com/azure-AI-services/textanalytics/keyphrase ❌: `This is incorrect because it specifies the container image for the keyphrase extraction feature, not the sentiment analysis feature.`
-- [ ]  mcr.microsoft.com/azure-AI-services/textanalytics/sentiment ✅: `This is correct because it specifies the container image for the sentiment analysis feature.`
-
-**Options for Billing:**
-
-- [ ] http://contoso.blob.core.windows.net ❌: `This is incorrect because it specifies a general Azure Blob Storage endpoint, not the specific billing endpoint for the service.`
-- [ ]  https://contoso.AIservices.azure.com ✅: `This is correct because it specifies the endpoint URL for the AI Services, which can be used as the billing endpoint.`
+The former example used an incorrect container image path. Use the current image and configuration in [Microsoft's sentiment analysis container guide](https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/how-to/use-containers); it also describes the billing connectivity requirements. Protect credentials.
 
 ## Q12: Updating a Computer Vision Resource
 
@@ -346,14 +298,7 @@ var result = await client.Features.AddPhraseListAsync(
 
 ## Q16: Exporting a Custom Vision Model for Offline Use
 
-> You have a Custom Vision service project that performs object detection. The project uses the General domain for classification and contains a trained model. You need to export the model for use on a network that is disconnected from the internet. Which three actions should you perform in sequence?
-
-- [ ] Change the classification type. ❌: `This is incorrect because changing the classification type is not necessary for exporting the model for offline use.`
-- [ ] Export the model. 3️⃣: `This is correct because exporting the model is the final step after ensuring it is in the correct domain and retrained.`
-- [ ] Retrain the model. 2️⃣: `This is correct because after changing the domain to a compact domain, you need to retrain the model to optimize it for offline use.`
-- [ ] Change Domains to General (compact). 1️⃣: `This is correct because you need to change the domain to a compact domain to make the model suitable for offline use.`
-- [ ] Create a new classification model. ❌: `This is incorrect because creating a new classification model is not necessary for exporting the existing model for offline use.`
-
+The original question conflated classification and object detection. Export support depends on project type, compact domain and target platform. For a supported existing project, select a compatible compact domain, retrain, and export an eligible iteration; verify the exact target in [export guidance](https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/export-your-model). Custom Vision is planned to retire on September 25, 2028.
 
 ## Q17: Analyzing Image Using Computer Vision Client Library
 

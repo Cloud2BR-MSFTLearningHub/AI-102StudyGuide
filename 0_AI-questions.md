@@ -340,12 +340,7 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q4: Managing Query Throttling in Azure AI Search
 
-> You have an Azure AI Search service. During the past 12 months, query volume steadily increased. You discover that some search query requests to the AI Search service are being throttled. You need to reduce the likelihood that search query requests are throttled. Which solution should you implement?
-
-- [ ] Configure a AI Search service that uses a higher tier. ✅: `This is correct because using a higher tier provides more resources and can handle a higher query volume, reducing the likelihood of throttling.`
-- [ ] Add more replicas to the AI Search service. ✅: `This is correct because adding more replicas can distribute the query load and reduce the likelihood of throttling.`
-- [ ] Enable query caching in the AI Search service. ❌: `This is incorrect because query caching is not a feature of Azure AI Search and does not address throttling issues.`
-- [ ] Increase the timeout setting for search queries. ❌: `This is incorrect because increasing the timeout setting does not reduce throttling; it only allows queries to run longer before timing out.`
+For a dedicated-tier search service, adding replicas can increase query capacity. Optimize queries and investigate throttling first; available scaling depends on the pricing model. Changing service tier can require creating a new service and migrating. Serverless capacity is managed differently. See [pricing models and tiers](https://learn.microsoft.com/en-us/azure/search/search-sku-tier).
 
 ## Q5: Choosing the Right Azure Service for Predictive Maintenance
 
@@ -415,10 +410,7 @@ The historical Anomaly Detector container question is retired: [Anomaly Detector
 
 ## Q13: Reducing Throttling in Azure AI Search
 
-> You have an Azure AI Search service. During the past 12 months, query volume steadily increased. You discover that some search query requests to the AI Search service are being throttled. You need to reduce the likelihood that search query requests are throttled. **Solution: You enable customer-managed key (CMK) encryption.** Does this meet the goal?
-
-- [ ] Yes ❌: `This is incorrect because enabling customer-managed key (CMK) encryption does not address the issue of throttling caused by high query volume. Throttling is typically related to service capacity, not encryption settings.`
-- [ ] No ✅: `This is correct because enabling customer-managed key (CMK) encryption does not reduce throttling. To reduce throttling, you should consider increasing the service tier, adding more replicas, or optimizing query performance.`
+Customer-managed keys do not address query throttling. Investigate workload and query efficiency, and consider adding replicas where supported. Tier changes can require a new service and migration. See [pricing models and tiers](https://learn.microsoft.com/en-us/azure/search/search-sku-tier).
 
 ## Q14: Ensuring Direct Connectivity for Azure AI Search
 
@@ -457,14 +449,7 @@ The historical Anomaly Detector container question is retired: [Anomaly Detector
 
 ## Q16: Enabling Server-Side Encryption with Customer-Managed Keys in Azure AI Search
 
-> A customer is currently using Azure AI Search to manage and query their indexed data. To enhance security, they plan to enable server-side encryption and use customer-managed keys (CMK) stored in Azure Key Vault. This change aims to provide an additional layer of protection for their sensitive data. However, they need to understand the potential impacts of this change on their search service. What are three implications of enabling server-side encryption with CMK in Azure AI Search? 
-
-- [ ] Azure Key Vault is required. ✅: `This is correct because Azure Key Vault is used to store and manage the customer-managed keys.`
-- [ ] A self-signed X.509 certificate is required. ❌: `This is incorrect because Azure Key Vault manages the keys, and a self-signed certificate is not required.`
-- [ ] The index size will increase. ✅: `This is correct because enabling server-side encryption with CMK typically results in some overhead, causing the index size to increase due to the encryption metadata.`
-- [ ] The index size will decrease. ❌: `This is incorrect because enabling server-side encryption with CMK does not reduce the index size.`
-- [ ] Query times will increase. ✅: `This is correct because using customer-managed keys can introduce additional latency due to the encryption and decryption processes.`
-- [ ] Query times will decrease. ❌: `This is incorrect because using customer-managed keys can introduce additional latency, not reduce it.`
+Customer-managed keys add an additional encryption layer to the default Microsoft-managed encryption. Keys can be held in Azure Key Vault or supported Managed HSM configurations. Evaluate availability, recovery, cost, and performance implications for the actual deployment rather than assuming a fixed change to index size or query latency. See [customer-managed key guidance](https://learn.microsoft.com/en-us/azure/search/search-security-manage-encryption-keys).
 
 ## Q17: Ensuring Responsible AI Principles in Sentiment Analysis for Bonuses
 
@@ -528,10 +513,7 @@ For language identification from incoming **audio**, use Speech language identif
 
 ## Q23: Reducing Throttling in Azure AI Search
 
-> You have an Azure AI Search service. During the past 12 months, query volume steadily increased. You discover that some search query requests to the AI Search service are being throttled. You need to reduce the likelihood that search query requests are throttled. **Solution: You add indexes.** Does this meet the goal?
-
-- [ ] Yes ❌: `This is incorrect because adding indexes does not directly address the issue of throttling caused by high query volume. Throttling is typically related to service capacity, not the number of indexes.`
-- [ ] No ✅: `This is correct because adding indexes does not reduce throttling. To reduce throttling, you should consider increasing the service tier, adding more replicas, or optimizing query performance.`
+Adding indexes alone is not a scaling strategy for query throttling. Investigate query efficiency and capacity; replicas apply to supported dedicated tiers, while serverless manages compute differently. See [pricing models and tiers](https://learn.microsoft.com/en-us/azure/search/search-sku-tier).
 
 ## Q24: Analyzing Extracted Information from Purchase Orders Using Power BI
 
@@ -594,37 +576,7 @@ Translator can translate text and [detect the language of text](https://learn.mi
 
 ## Q33: Hosting an Anomaly Detector Instance on a Docker Host
 
-> **Retired service:** Anomaly Detector retired October 1, 2026. See [Microsoft's guidance](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview).
-
-> You have an Azure subscription that contains an Anomaly Detector resource. You deploy a Docker host server named Server1 to the on-premises network. You need to host an instance of the Anomaly Detector service on Server1. Which parameter should you include in the docker run command?
-
-- [ ] Fluentd ❌: `This is incorrect because Fluentd is used for logging and does not relate to hosting the Anomaly Detector service.`
-- [ ] Http Proxy ❌: `This is incorrect because Http Proxy is used for configuring proxy settings and is not required for hosting the Anomaly Detector service.`
-- [ ] Mounts ❌: `This is incorrect because Mounts are used for mounting volumes and directories, not for specifying billing information.`
-- [ ] Billing ✅: `This is correct because the Billing parameter specifies the endpoint URI for billing purposes, which is required to run the Anomaly Detector container.`
-
-> **Tip**
->
-> This command ensures that the Anomaly Detector service runs in a Docker container on Server1, with the necessary configurations for memory, CPU, and network settings:
-
-```bash
-docker run --rm -it -p 5000:5000 --memory 4g --cpus 1 \
-mcr.microsoft.com/azure-AI-services/decision/anomaly-detector:latest \
-Eula=accept \
-Billing={ENDPOINT_URI} \
-ApiKey={API_KEY}
-```
-
-- **docker run**: This command starts a new container.
-- **--rm**: Automatically removes the container when it exits.
-- **-it**: Runs the container in interactive mode with a terminal.
-- **-p 5000:5000**: Maps port 5000 on the host to port 5000 in the container.
-- **--memory 4g**: Allocates 4 GB of memory to the container.
-- **--cpus 1**: Allocates 1 CPU to the container.
-- **mcr.microsoft.com/azure-AI-services/decision/anomaly-detector:latest**: Specifies the container image to use.
-- **Eula=accept**: Accepts the End User License Agreement.
-- **Billing={ENDPOINT_URI}**: Specifies the endpoint URI for billing purposes.
-- **ApiKey={API_KEY}**: Specifies the API key for authentication.
+This historical container question and command reference Anomaly Detector, which [retired October 1, 2026](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/anomaly-detector/overview). Do not deploy the former example; evaluate Microsoft's suggested alternatives.
 
 ## Q34: Configuring Capacity for an Azure OpenAI Resource
 
@@ -632,13 +584,7 @@ The previous answer assumed a universal 60 requests per minute per capacity unit
 
 ## Q35: Detecting Negative Comments Using Sentiment Analysis API
 
-> You need to ensure that the app can detect negative comments by using the Sentiment Analysis API in Azure AI Language. The solution must ensure that the managed feedback remains on your company's internal network. Which three actions should you perform in sequence? 
-
-- [ ] Identify the Language service endpoint URL and key. ❌: `This is incorrect because identifying the endpoint URL and key is not the first step in setting up the Sentiment Analysis API.`
-- [ ] Provision the Language service resource in Azure. 1️⃣ ✅: `This is correct because provisioning the Language service resource is the first step to set up the Sentiment Analysis API.`
-- [ ] Run the container and query a prediction endpoint. 3️⃣ ✅: `This is correct because running the container and querying the prediction endpoint allows you to use the Sentiment Analysis API while keeping the data on-premises.`
-- [ ] Deploy a Docker container to an on-premises server. 2️⃣ ✅: `This is correct because deploying a Docker container on an on-premises server ensures that the managed feedback remains on your company’s internal network.`
-- [ ] Deploy a Docker container to an Azure container instance. ❌: `This is incorrect because deploying to an Azure container instance does not ensure that the data remains on-premises.`
+An on-premises sentiment container can process requests on local infrastructure, but requires connectivity for billing and does not by itself establish a complete data residency guarantee. Verify input, output, logging, billing, and network controls against your policies. See [sentiment analysis containers](https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/how-to/use-containers).
 
 ## Q36: Providing Access to Azure OpenAI Resource and Connecting to Deployments
 
@@ -650,12 +596,7 @@ Use the resource endpoint and deployment name with a supported authentication me
 
 ## Q38: Monitoring Temperature Data and Generating Alerts
 
-> You are developing a system for monitoring temperature data from a data stream. The system must generate an alert in response to atypical values and minimize development effort. What should you include in the solution?
-
-- [ ] Multivariate Anomaly Detection ❌: `This is incorrect because Multivariate Anomaly Detection is used for detecting anomalies across multiple correlated variables, but it may not be the simplest solution for monitoring a single data stream.`
-- [ ] Azure Stream Analytics ✅: `This is correct because Azure Stream Analytics can process real-time data streams and generate alerts based on predefined conditions, minimizing development effort.`
-- [ ] metric alerts in Azure Monitor ❌: `This is incorrect because metric alerts in Azure Monitor are used for monitoring metrics and generating alerts, but they may not be the most efficient solution for processing real-time data streams.`
-- [ ] Univariate Anomaly Detection ❌: `This is incorrect because Univariate Anomaly Detection is used for detecting anomalies in a single time series, but it may not provide the necessary alerting capabilities.`
+Azure Stream Analytics can process streaming sensor data and route identified patterns to another service or workflow for alerting. Select and test a threshold or anomaly-detection method appropriate to the workload; alert delivery requires an output and downstream integration. See [Stream Analytics](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction).
 
 ## Q39: Implementing Predictive Maintenance with Azure Services
 
@@ -674,16 +615,7 @@ A sharing page is not necessarily a direct media URL, and a 20-GB file must meet
 
 ## Q41: Securing Access to Azure AI Service Resource
 
-> You have an Azure subscription that contains an Azure AI Service resource named AIServiceAccount and a virtual network named VNet1. AIServiceAccount is connected to VNet1. You need to ensure that only specific resources can access AIServiceAccount. The solution must meet the following requirements: <br/>
-> - Prevent external access to AIServiceAccount.  <br/>
-> - Minimize administrative effort.  <br/>
-> Which two actions should you perform? Each correct answer presents part of the solution.
-
-- [ ] In VNet1, enable a service endpoint for AIServiceAccount. ✅: `This is correct because enabling a service endpoint allows you to secure your Azure service resources to the virtual network, ensuring that only resources within VNet1 can access AIServiceAccount.`
-- [ ] In AIServiceAccount, configure the Access control (IAM) settings. ❌: `This is incorrect because configuring IAM settings alone does not prevent external access.`
-- [ ] In VNet1, modify the virtual network settings. ❌: `This is incorrect because modifying virtual network settings alone does not fully prevent external access.`
-- [ ] In VNet1, create a subnet. ❌: `This is incorrect because creating a subnet alone does not prevent external access.`
-- [ ] In AIServiceAccount, modify the virtual network settings. ✅: `This is correct because modifying the virtual network settings in AIServiceAccount allows you to configure it to accept connections only from the virtual network VNet1, effectively preventing external access.`
+A service endpoint and resource network rules can restrict supported services to selected subnets, but network rules alone do not identify individual applications or replace authentication and authorization. For private IP connectivity, evaluate Private Link. Verify service support and access rules: [service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview).
 
 ## Q42: Monitoring a Video Stream and Detecting Questions
 
