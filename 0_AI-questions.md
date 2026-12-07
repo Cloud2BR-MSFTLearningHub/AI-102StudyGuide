@@ -295,16 +295,7 @@ Size capacity using measured requests, tokens, latency, peak traffic, quotas, an
 
 ## Q1: Configuring Index Attributes for Azure AI Search
 
-> You have an Azure AI Search solution and a collection of blog posts that include a category field. You need to index the posts. The solution must meet the following requirements: <br/>
-> - Include the category field in the search results. <br/>
-> - Ensure that users can search for words in the category field. <br/>
-> - Ensure that users can perform drill down filtering based on category. <br/>
-> Which index attributes should you configure for the category field?
-
-- [ ] searchable, sortable, and retrievable ❌: `This is incorrect because while these attributes allow searching and sorting, they do not support drill down filtering.`
-- [ ] retrievable, filterable, and sortable ❌: `This is incorrect because while these attributes allow filtering and sorting, they do not support searching for words in the category field.`
-- [ ] retrievable, facetable, and key ❌: `This is incorrect because the 'key' attribute is used for unique identifiers, not for enabling search or filtering capabilities.`
-- [ ] searchable, facetable, and retrievable ✅: `This is correct because these attributes allow the category field to be included in search results, support searching for words in the category field, and enable drill down filtering based on category.`
+A category field can be marked searchable, retrievable, facetable, and filterable as needed. Facets produce category counts; applying a selected category as a filter also requires a filterable field. See [field attributes](https://learn.microsoft.com/en-us/azure/search/search-what-is-an-index).
 
 ## Q2: Configuring Azure AI Services for Text Translation
 
@@ -331,12 +322,7 @@ To provide real-time translation of spoken language:___________________________
 
 ## Q3: Configuring an Enrichment Pipeline for OCR and Text Analytics
 
-> You have a collection of 50,000 scanned documents that contain text. You plan to make the text available through Azure AI Search. You need to configure an enrichment pipeline to perform optical character recognition (OCR) and text analytics. The solution must minimize costs. What should you attach to the skillset?
-
-- [ ] a new Computer Vision resource ❌: `This is incorrect because while the Computer Vision service can perform OCR, it does not provide text analytics capabilities.`
-- [ ] a free (limited enrichments) AI Services resource ❌: `This is incorrect because a multiservice account does not support the free tier (F0), and the free tier is not suitable for processing a large volume of documents like 50,000.`
-- [ ] an Azure Machine Learning Designer pipeline ❌: `This is incorrect because an Azure Machine Learning Designer pipeline is not required for OCR and text analytics in this scenario.`
-- [ ] a new AI Services resource that uses the S0 pricing tier ✅: `This is correct because a multiservice AI Services resource using the S0 pricing tier can provide both OCR and text analytics capabilities, and it is suitable for processing a large volume of documents.`
+Some enrichment skills include a limited free allowance; beyond that, attach an eligible Foundry resource for billing. The allowance, eligibility, and billing requirements depend on the skill and API version. See [attach a resource to a skillset](https://learn.microsoft.com/en-us/azure/search/cognitive-search-attach-cognitive-services).
 
 ## Q4: Managing Query Throttling in Azure AI Search
 
@@ -373,20 +359,11 @@ The historical Anomaly Detector container question is retired: [Anomaly Detector
 
 ## Q9: Ensuring Direct Connectivity for Azure AI Search
 
-> You create a web app named `app1` that runs on an Azure virtual machine named `vm1`. `vm1` is on an Azure virtual network named `vnet1`. You plan to create a new Azure AI Search service named `service1`. You need to ensure that `app1` can connect directly to `service1` without routing traffic over the public internet. <br/>
-> **Solution: You deploy `service1` and a private endpoint to `vnet1`.** Does this meet the goal?
-
-- [ ] Yes ✅: `This is correct because deploying `service1` with a private endpoint in `vnet1` ensures that traffic between `app1` and `service1` does not traverse the public internet, providing a secure and direct connection.`
-- [ ] No ❌: `This is incorrect because deploying `service1` with a private endpoint in `vnet1` does meet the goal of ensuring direct connectivity without using the public internet.`
+A private endpoint can provide a private path from the virtual network when DNS and connectivity are configured correctly. A private endpoint does not itself disable the service's public endpoint. See [private endpoint guidance](https://learn.microsoft.com/en-us/azure/search/service-create-private-endpoint).
 
 ## Q10: Ensuring Inclusiveness in an Azure Bot
 
-> You have a Language Understanding resource named `lu1`. You build and deploy an Azure bot named `bot1` that uses `lu1`. You need to ensure that `bot1` adheres to the Microsoft responsible AI principle of inclusiveness. How should you extend `bot1`?
-
-- [ ] Implement authentication for `bot1` ❌: `This is incorrect because implementing authentication does not directly address the principle of inclusiveness.`
-- [ ] Enable active learning for `lu1` ❌: `This is incorrect because enabling active learning improves the model's accuracy over time but does not directly address inclusiveness.`
-- [ ] Host `lu1` in a container ❌: `This is incorrect because hosting `lu1` in a container does not directly address the principle of inclusiveness.`
-- [ ] Add Direct Line Speech to `bot1` ✅: `This is correct because adding Direct Line Speech allows the bot to support speech interactions, making it more accessible and inclusive for users who may have difficulty typing or reading.`
+This historical question used LUIS, which [retired March 31, 2026](https://learn.microsoft.com/en-us/previous-versions/azure/ai-services/luis/what-is-luis). Accessibility requires testing with users and assistive technologies; adding speech alone does not establish inclusiveness.
 
 ## Q11: Ensuring Transparency and Privacy in a Sales System
 
@@ -414,11 +391,7 @@ Customer-managed keys do not address query throttling. Investigate workload and 
 
 ## Q14: Ensuring Direct Connectivity for Azure AI Search
 
-> You create a web app named `app1` that runs on an Azure virtual machine named `vm1`. `vm1` is on an Azure virtual network named `vnet1`. You plan to create a new Azure AI Search service named `service1`. You need to ensure that `app1` can connect directly to `service1` without routing traffic over the public internet. <br/>
-> Solution: You deploy `service1` with a public endpoint and configure a network security group (NSG) for `vnet1`. Does this meet the goal?
-
-- [ ] Yes ❌
-- [ ] No ✅. The correct answer is **No**. Configuring a network security group (NSG) for `vnet1` does not prevent traffic from routing over the public internet. To ensure direct connectivity without using the public internet, you should deploy `service1` with a private endpoint and configure Azure Private Link.
+A network security group by itself does not make a public endpoint private. Private Link with a private endpoint provides private IP connectivity when DNS and routing are configured. Service endpoints, where supported, use the Azure backbone but are distinct from private endpoints. See [Azure virtual network service endpoints](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview).
 
 ## Q15: Deploying a Language Understanding Application to a Container
 
@@ -461,12 +434,7 @@ To route text by language, use a supported Language service [language detection 
 
 ## Q19: Configuring IP Firewall Rules for Azure AI Search
 
-> You create a web app named `app1` that runs on an Azure virtual machine named `vm1`. `vm1` is on an Azure virtual network named `vnet1`. You plan to create a new Azure AI Search service named `service1`. You need to ensure that `app1` can connect directly to `service1` without routing traffic over the public internet. Which solution should you implement?
-
-- [ ] Deploy `service1` with a private endpoint in `vnet1` and configure Azure Private Link. ✅: `This is correct because deploying `service1` with a private endpoint in the same virtual network and configuring Azure Private Link ensures that traffic between `app1` and `service1` does not traverse the public internet.`
-- [ ] Deploy `service1` with a public endpoint and configure an IP firewall rule. ❌: `This is incorrect because using a public endpoint and IP firewall rule does not prevent traffic from traversing the public internet.`
-- [ ] Deploy `service1` with a public endpoint and configure a VPN connection between `vnet1` and the public endpoint. ❌: `This is incorrect because using a public endpoint and VPN connection does not prevent traffic from traversing the public internet.`
-- [ ] Deploy `service1` with a private endpoint in a different virtual network and configure Azure Private Link. ❌: `This is incorrect because deploying `service1` in a different virtual network would require additional configuration and does not ensure direct connectivity without traversing the public internet.`
+For private connectivity, use an appropriately configured private endpoint and private DNS. A private endpoint in a different virtual network can also be reachable when routing and DNS are configured, such as with network peering. Review [private endpoint guidance](https://learn.microsoft.com/en-us/azure/search/service-create-private-endpoint).
 
 ## Q20: Converting Speech to Text for Streaming MP3 Data
 
@@ -517,12 +485,7 @@ Adding indexes alone is not a scaling strategy for query throttling. Investigate
 
 ## Q24: Analyzing Extracted Information from Purchase Orders Using Power BI
 
-> You have an Azure AI Search instance that indexes purchase orders by using Form Recognizer. You need to analyze the extracted information by using Microsoft Power BI. The solution must minimize development effort. What should you add to the indexer?
-
-- [ ] a projection group ❌: `This is incorrect because a projection group is not specifically used for integrating with Power BI.`
-- [ ] a file projection ❌: `This is incorrect because a file projection is used for handling file data, not for structuring data for Power BI analysis.`
-- [ ] an object projection ❌: `This is incorrect because an object projection is used for handling complex objects, not for structuring data for Power BI analysis.`
-- [ ] a table projection ✅: `This is correct because a table projection organizes the extracted data into a tabular format, which can be easily consumed by Power BI for analysis.`
+Knowledge stores use projections to write enriched content to Azure Storage; a table projection can provide structured rows for analysis. Configure the knowledge store in the skillset and connect Power BI to the output, rather than assuming a projection is an indexer setting. See [knowledge stores](https://learn.microsoft.com/en-us/azure/search/knowledge-store-concept-intro).
 
 ## Q25: Securing an Azure AI Search Resource
 
