@@ -94,12 +94,7 @@ Quota and rate limits depend on model, deployment type, and allocation; no unive
 >
 > **Container Deployment Best Practices:**
 
-| Requirement | Solution | Configuration |
-|-------------|----------|---------------|
-| **Billing Parameter** | Required for all containers | `Billing={ENDPOINT_URI}` |
-| **API Key** | Authentication | `ApiKey={API_KEY}` |
-| **EULA Acceptance** | Legal requirement | `Eula=accept` |
-| **Resource Limits** | Performance optimization | `--memory 4g --cpus 1` |
+Container requirements differ by product and deployment mode. Verify the supported image, authentication, connectivity, licensing, resource limits, and secret handling for the specific container. For example, [sentiment analysis containers](https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/how-to/use-containers) require Azure billing connectivity.
 
 > **Tip**
 >
@@ -137,23 +132,13 @@ Limits vary by service, model, and tier. Measure throttling, use retries with ba
 >
 > **Network Security Configuration:**
 
-| Security Level | Configuration | Use Case |
-|----------------|---------------|----------|
-| **Public Access** | Default endpoints | Development, testing |
-| **IP Restrictions** | Firewall rules | Basic access control |
-| **Service Endpoints** | VNet integration | Azure-to-Azure communication |
-| **Private Endpoints** | Private connectivity | Maximum security |
+Choose network controls based on the service and threat model. Private endpoints provide private IP connectivity, but require appropriate DNS, public-access settings, identity controls, and monitoring. See [Azure Private Link](https://learn.microsoft.com/en-us/azure/private-link/private-link-overview).
 
 > **Tip**
 >
 > **Authentication Methods Comparison:**
 
-| Method | Security Level | Implementation Complexity | Cost |
-|--------|----------------|--------------------------|------|
-| **API Keys** | Basic | Low | None |
-| **Azure AD** | High | Medium | None |
-| **Managed Identity** | Highest | Low (for Azure resources) | None |
-| **Service Principal** | High | High | None |
+Prefer Microsoft Entra identities and least-privilege roles where supported; managed identities avoid application-managed secrets for supported Azure workloads. Keys require secure storage and rotation. Verify service-specific authentication requirements.
 
 > **Tip**
 >
@@ -170,7 +155,7 @@ Estimate workload-specific costs with the [Azure pricing calculator](https://azu
 | **Performance** | Azure Monitor | Response time, throughput |
 | **Availability** | Application Insights | Uptime, error rates |
 | **Usage** | Cost Management | Request volume, costs |
-| **Security** | Azure Security Center | Access patterns, threats |
+| **Security** | Microsoft Defender for Cloud | Access patterns, threats |
 
 > **Tip**
 >
@@ -187,12 +172,7 @@ Estimate workload-specific costs with the [Azure pricing calculator](https://azu
 >
 > **Data Residency and Compliance:**
 
-| Requirement | Implementation | Services Affected |
-|-------------|----------------|-------------------|
-| **GDPR** | EU data centers, encryption | All AI services |
-| **HIPAA** | BAA agreements, secure transmission | Text Analytics, Speech |
-| **SOC 2** | Audit compliance, access controls | All AI services |
-| **FedRAMP** | Government cloud deployment | Limited services |
+Region selection and encryption alone do not establish GDPR, HIPAA, SOC 2, or FedRAMP compliance. Review service eligibility, data flows, contractual terms, shared responsibilities, and your organization's applicable requirements. See the [Microsoft Service Trust Portal](https://servicetrust.microsoft.com/).
 
 > **Tip**
 >
@@ -254,12 +234,7 @@ Size capacity using measured requests, tokens, latency, peak traffic, quotas, an
 >
 > **Migration Strategies:**
 
-| Migration Type | Approach | Considerations |
-|----------------|----------|----------------|
-| **Service Upgrade** | Blue-green deployment | Zero downtime |
-| **Region Change** | Parallel deployment | Data transfer costs |
-| **Tier Change** | In-place upgrade | Brief downtime |
-| **Architecture** | Phased migration | Gradual transition |
+Plan and test migration, rollback, capacity, and downtime for the specific service and application. A blue-green deployment does not by itself guarantee zero downtime.
 
 > **Tip**
 >
